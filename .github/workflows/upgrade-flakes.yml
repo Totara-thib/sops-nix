@@ -5,11 +5,16 @@ on:
   schedule:
     - cron:  '51 2 * * 0'
 
+permissions:
+  contents: read
+
 jobs:
   createPullRequest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install Nix
         uses: NixOS/nix-installer-action@main
       - uses: actions/create-github-app-token@v3

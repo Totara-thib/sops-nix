@@ -12,10 +12,10 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
-    - uses: NixOS/nix-installer-action@main
+    - uses: NixOS/nix-installer-action@v1.1.1
       with:
         extra-conf: |
           extra-substituters = https://cache.thalheim.io

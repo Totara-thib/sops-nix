@@ -12,12 +12,12 @@ jobs:
   createPullRequest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Nix
-        uses: NixOS/nix-installer-action@main
-      - uses: actions/create-github-app-token@v3
+        uses: NixOS/nix-installer-action@v1.1.1
+      - uses: actions/create-github-app-token@v3.5.0
         id: app-token
         with:
           app-id: ${{ vars.CI_APP_ID }}
@@ -30,7 +30,7 @@ jobs:
            popd
            nix run .#update-dev-private-narHash
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@v8.1.5
         with:
           title: Update flakes
           token: ${{ steps.app-token.outputs.token }}
